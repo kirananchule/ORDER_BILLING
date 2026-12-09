@@ -1,0 +1,8 @@
+{
+  "customer_name": "Rahul",
+  "coupon_code": "SAVE10",
+  "items": [
+    {"name": "Keyboard", "price": 1000, "quantity": 2},
+    {"name": "Mouse", "price": 500, "quantity": 1}
+  ]
+}
