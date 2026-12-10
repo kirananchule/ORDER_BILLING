@@ -9,6 +9,7 @@ logger = get_logger(__name__)
 
 
 def get_discount_percent(coupon_code: Optional[str]) -> int:
+    logger.info("Starting get_discount_percent(coupon_code=%s)", coupon_code)
     if not coupon_code:
         return 0
     percent = COUPONS.get(coupon_code)
@@ -20,7 +21,12 @@ def get_discount_percent(coupon_code: Optional[str]) -> int:
 
 def calculate_discount(subtotal: float, coupon_code: Optional[str]) -> float:
     """Returns the discount AMOUNT (not percent)."""
+    logger.info(
+        "Starting calculate_discount(subtotal=%s, coupon_code=%s)",
+        subtotal,
+        coupon_code,
+    )
     percent = get_discount_percent(coupon_code)
-    discount = subtotal * percent  # <-- BUG: percent should be divided by 100
+    discount = subtotal * percent / 100
     logger.debug("Discount amount = %s", discount)
     return discount

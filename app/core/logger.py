@@ -9,4 +9,6 @@ logging.basicConfig(
 
 
 def get_logger(name: str) -> logging.Logger:
-    return logging.getLogger(name)
+    logger = logging.getLogger(name)
+    logger.debug("Logger created for %s", name)
+    return logger

@@ -10,10 +10,10 @@ logger = get_logger(__name__)
 
 
 def process_order(order: OrderRequest) -> OrderResponse:
-    logger.info("Processing order for %s", order.customer_name)
+    logger.info("Starting process_order")
 
-    subtotal = calculate_subtotal(order.items)
-    discount = calculate_discount(subtotal, order.coupon_code)
+    subtotal = calculate_subtotal(order.items)    
+    discount = calculate_discount(subtotal, order.coupon_code) 
     after_discount = subtotal - discount
 
     # breakpoint()   # <- uncomment to pause here and inspect variables
@@ -30,3 +30,6 @@ def process_order(order: OrderRequest) -> OrderResponse:
     )
     logger.info("Result: %s", response)
     return response
+
+
+

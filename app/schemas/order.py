@@ -3,6 +3,10 @@ from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
+from app.core.logger import get_logger
+
+logger = get_logger(__name__)
+
 
 class Item(BaseModel):
     name: str
@@ -16,9 +20,12 @@ class OrderRequest(BaseModel):
     items: List[Item]
 
 
+
 class OrderResponse(BaseModel):
     customer: str
     subtotal: float
     discount: float
     tax: float
     total: float
+
+   

@@ -8,11 +8,10 @@ logger = get_logger(__name__)
 
 
 def calculate_subtotal(items: List[Item]) -> float:
-    logger.debug("Items received: %s", items)
+    logger.info("Starting calculate_subtotal(items_count=%s)", len(items))
     subtotal = 0.0
     for item in items:
         line_total = item.price * item.quantity
-        logger.debug("%s: %s x %s = %s", item.name, item.price, item.quantity, line_total)
         subtotal += line_total
     logger.debug("Subtotal = %s", subtotal)
     return subtotal

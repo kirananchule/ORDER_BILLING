@@ -6,6 +6,7 @@ logger = get_logger(__name__)
 
 
 def calculate_tax(amount: float) -> float:
+    logger.info("Starting calculate_tax(amount=%s)", amount)
     tax = amount * TAX_PERCENT / 100
     logger.debug("Tax on %s = %s", amount, tax)
     return tax
